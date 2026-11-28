@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mood.css">
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol>
+    <symbol id="i-tasks" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12.5l3 3 5-6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-mood" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14q4 4 8 0"/><path d="M9 9.5h.01M15 9.5h.01"/></symbol>
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M17 3c-2 2-3 5-3 8h3v10"/></symbol>
+    <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3s6 6.3 6 10.8a6 6 0 0 1-12 0C6 9.3 12 3 12 3z"/></symbol>
+    <symbol id="i-workout" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></symbol>
+    <symbol id="i-goals" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="dashboard.html">
+      <svg class="ic"><use href="#i-spark"/></svg><span>LifeGlow</span>
+    </a>
+    <nav class="nav">
+      <a href="dashboard.html"><svg class="ic"><use href="#i-dashboard"/></svg>Dashboard</a>
+      <a href="tasks.html"><svg class="ic"><use href="#i-tasks"/></svg>Tasks</a>
+      <a href="calendar.html"><svg class="ic"><use href="#i-calendar"/></svg>Calendar</a>
+      <a href="mood.html" class="active" aria-current="page"><svg class="ic"><use href="#i-mood"/></svg>Mood</a>
+      <a href="food.html"><svg class="ic"><use href="#i-food"/></svg>Food</a>
+      <a href="water.html"><svg class="ic"><use href="#i-water"/></svg>Water</a>
+      <a href="workout.html"><svg class="ic"><use href="#i-workout"/></svg>Workout</a>
+      <a href="goals.html"><svg class="ic"><use href="#i-goals"/></svg>Goals</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <header class="page-head">
+      <h1 id="greeting">Good morning</h1>
+      <p>Take a moment to check in with yourself.</p>
+    </header>
+
+    <div class="row row-top">
+      <section class="card streak" aria-label="Check-in streak">
+        <div class="streak-label"><svg class="ic"><use href="#i-mood"/></svg>Check-in streak</div>
+        <div class="streak-value"><span id="streak-days">0</span> days</div>
+        <p id="streak-note">Check in today to start your streak.</p>
+      </section>
+
+      <section class="card week" aria-labelledby="week-title">
+        <div class="card-head">
+          <div>
+            <h2 id="week-title">Your week</h2>
+            <p class="hint" id="week-summary">Your mood over the last seven days.</p>
+          </div>
+        </div>
+        <div class="week-chart" id="week-chart" role="img" aria-label="Mood level for each of the last seven days"></div>
+        <div class="chips chips-static" id="top-feelings" aria-label="Most common feelings this month"></div>
+      </section>
+    </div>
+
+    <section class="card checkin" aria-labelledby="checkin-title">
+      <div class="card-head">
+        <div>
+          <h2 id="checkin-title">Daily mood check-in</h2>
+          <p class="hint">It takes less than a minute.</p>
+        </div>
+        <span class="status" id="checkin-status">Not checked in yet</span>
+      </div>
+
+      <form id="checkin-form" novalidate>
+        <fieldset class="block">
+          <legend>How are you feeling right now?</legend>
+          <div class="tiles">
+            <label class="tile lv1"><input type="radio" name="mood" value="1">
+              <svg class="face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 10h.01M15 10h.01"/><path d="M8 17.5q4-4 8 0"/></svg><span>Very low</span></label>
+            <label class="tile lv2"><input type="radio" name="mood" value="2">
+              <svg class="face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 10h.01M15 10h.01"/><path d="M8 16.5q4-2.5 8 0"/></svg><span>Low</span></label>
+            <label class="tile lv3"><input type="radio" name="mood" value="3">
+              <svg class="face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 15.5h7"/></svg><span>Okay</span></label>
+            <label class="tile lv4"><input type="radio" name="mood" value="4">
+              <svg class="face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 10h.01M15 10h.01"/><path d="M8 14.5q4 3 8 0"/></svg><span>Good</span></label>
+            <label class="tile lv5"><input type="radio" name="mood" value="5">
+              <svg class="face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 10h.01M15 10h.01"/><path d="M7.5 13.5q4.5 6 9 0z"/></svg><span>Great</span></label>
+          </div>
+        </fieldset>
+
+        <div class="checkin-cols">
+          <fieldset class="block">
+            <legend>What is shaping your mood? <span class="hint">Choose up to 5</span></legend>
+            <div class="chips" id="feeling-chips"></div>
+          </fieldset>
+
+          <div class="block">
+            <label for="energy" class="field-label">Energy level <output id="energy-out" for="energy">Steady</output></label>
+            <input type="range" id="energy" min="1" max="5" value="3">
+            <div class="range-scale"><span>Drained</span><span>Energised</span></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <p class="form-msg" id="checkin-msg" role="status" aria-live="polite"></p>
+          <button class="btn" type="submit" id="checkin-btn">Save check-in</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="row row-journal">
+      <section class="card journal" aria-labelledby="journal-title">
+        <div class="card-head">
+          <div>
+            <h2 id="journal-title">A moment with myself</h2>
+            <p class="hint">A private space. Only you can see what you write here.</p>
+          </div>
+        </div>
+        <div class="prompt">
+          <p id="prompt-text"></p>
+          <button type="button" class="link-btn" id="new-prompt">New prompt</button>
+        </div>
+        <label class="sr-only" for="journal-text">Your journal entry</label>
+        <textarea id="journal-text" rows="8" maxlength="5000" placeholder="Start writing. Even one honest sentence is enough."></textarea>
+        <div class="actions">
+          <span class="count" id="journal-count">0 / 5000</span>
+          <button class="btn" type="button" id="journal-save">Save entry</button>
+        </div>
+        <p class="form-msg" id="journal-msg" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card entries" aria-labelledby="entries-title">
+        <div class="card-head">
+          <div>
+            <h2 id="entries-title">Past reflections</h2>
+            <p class="hint">Look back at how far you have come.</p>
+          </div>
+        </div>
+        <ul class="entries-list" id="entries"></ul>
+      </section>
+    </div>
+
+    <div class="section-head">
+      <h2>Mood booster</h2>
+      <p id="booster-intro">Take a minute to reset and notice what went well.</p>
+    </div>
+
+    <div class="row row-two">
+      <section class="card breath" aria-labelledby="breath-title">
+        <h3 id="breath-title">Guided breathing</h3>
+        <p class="hint">Breathe in for 4, hold for 4, breathe out for 6.</p>
+        <div class="breath-stage">
+          <div class="breath-circle" id="breath-circle"><span id="breath-label">Ready</span><span id="breath-count" class="breath-count"></span></div>
+        </div>
+        <div class="actions">
+          <span class="count">Rounds completed: <strong id="breath-rounds">0</strong></span>
+          <button class="btn" type="button" id="breath-btn">Start</button>
+        </div>
+      </section>
+
+      <section class="card gratitude" aria-labelledby="grat-title">
+        <h3 id="grat-title">Three good things</h3>
+        <p class="hint">Noticing what went well trains your mind to look for it.</p>
+        <label class="sr-only" for="grat-1">Good thing one</label>
+        <input type="text" id="grat-1" maxlength="150" placeholder="Something that went well">
+        <label class="sr-only" for="grat-2">Good thing two</label>
+        <input type="text" id="grat-2" maxlength="150" placeholder="Someone or something you appreciate">
+        <label class="sr-only" for="grat-3">Good thing three</label>
+        <input type="text" id="grat-3" maxlength="150" placeholder="A small moment you enjoyed">
+        <div class="actions">
+          <p class="form-msg" id="grat-msg" role="status" aria-live="polite"></p>
+          <button class="btn" type="button" id="grat-save">Save to journal</button>
+        </div>
+      </section>
+    </div>
+
+    <a class="ask-ai" href="ai.html"><svg class="ic"><use href="#i-spark"/></svg>Ask LifeGlow AI</a>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/mood.js"></script>
+</body>
+</html>
