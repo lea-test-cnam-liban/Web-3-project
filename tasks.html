@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeGlow – Tasks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="logo">LifeGlow</div>
+    <a href="dashboard.html">Dashboard</a>
+    <a class="on" href="tasks.html"> Tasks</a>
+    <a href="calendar.html">Calendar</a>
+    <a href="mood.html">Mood</a>
+    <a href="food.html"> Food</a>
+    <a href="hydration.html"> Water</a>
+    <a href="workout.html"> Workout</a>
+    <a href="goals.html"> Goals</a>
+    <button class="logout" id="logout">↩ Log out</button>
+  </nav>
+
+  <main>
+    <h1>Your tasks</h1>
+    <p class="sub">Plan your day and tick things off</p>
+
+    <form class="add" id="addForm">
+      <input id="title" placeholder="What do you need to do?" maxlength="150" required>
+      <input id="due" type="date">
+      <select id="prio">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button type="submit">Add task</button>
+    </form>
+    <div class="err" id="err"></div>
+
+    <div class="prog"><span>Progress</span><span id="count">0 / 0 done</span></div>
+    <div class="bar"><i id="bar" style="background:#6c5ce7;width:0"></i></div>
+
+    <div class="list" id="list"></div>
+  </main>
+</div>
+<script src="jstasks.js"></script>
+</body>
+</html>
