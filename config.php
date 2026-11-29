@@ -14,14 +14,13 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-function db(): PDO
+function db(string $name = DB_NAME): PDO
 {
-    static $pdo = null;
-    if ($pdo === null) {
-        $pdo = new PDO(
-            'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
-            DB_USER,
-            DB_PASS,
+    static $pool = [];
+    if (!isset($pool[$name])) {
+        $pool[$name] = new PDO(
+            'mysql:host=' . DB_HOST . ';dbname=' . $name . ';charset=utf8mb4',
+            DB_USER, DB_PASS,
             [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -29,7 +28,7 @@ function db(): PDO
             ]
         );
     }
-    return $pdo;
+    return $pool[$name];
 }
 
 function json_out(array $data, int $status = 200): void
