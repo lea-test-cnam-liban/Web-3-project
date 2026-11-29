@@ -124,7 +124,7 @@ function build_summary(PDO $pdo, int $uid): array
 }
 
 try {
-    $pdo = db();
+    $pdo = db('mood');
 
     switch ($action) {
 
