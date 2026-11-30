@@ -1,13 +1,21 @@
+// ---- Paths: change these if your folders are different ----
+// If tasks.html is in the same folder as the "api" folder, keep them like this.
+// If tasks.html is inside a "pages" folder, use '../api/tasks.php' and '../api/logout.php'.
+const API_TASKS  = 'api/tasks.php';
+const API_LOGOUT = 'api/logout.php';
+const LOGIN_PAGE = 'login.html';
+// -------------------------------------------------------------
+
 const $ = s => document.querySelector(s);
 let tasks = [];
 
 async function call(action, data) {
-  const res = await fetch('../api/tasks.php' + (data ? '' : '?action=' + action), {
+  const res = await fetch(API_TASKS + (data ? '' : '?action=' + action), {
     method: data ? 'POST' : 'GET',
     headers: { 'Content-Type': 'application/json' },
     body: data ? JSON.stringify({ action, ...data }) : undefined
   });
-  if (res.status === 401) { location.href = 'login.html'; throw new Error('Not logged in'); }
+  if (res.status === 401) { location.href = LOGIN_PAGE; throw new Error('Not logged in'); }
   const j = await res.json();
   if (!res.ok) throw new Error(j.error || 'Something went wrong');
   return j;
@@ -75,5 +83,5 @@ $('#addForm').onsubmit = async e => {
     await load();
   } catch (err) { $('#err').textContent = err.message; }
 };
-$('#logout').onclick = () => fetch('../api/logout.php').finally(() => location.href = 'login.html');
+$('#logout').onclick = () => fetch(API_LOGOUT).finally(() => location.href = LOGIN_PAGE);
 load();

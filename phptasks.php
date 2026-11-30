@@ -1,4 +1,9 @@
 <?php
+// One endpoint for the Tasks feature.
+//   GET  api/tasks.php?action=list
+//   POST api/tasks.php  {action:"create", title, description?, due_date?, priority?}
+//   POST api/tasks.php  {action:"update", task_id, status?, title?, description?, due_date?, priority?}
+//   POST api/tasks.php  {action:"delete", task_id}
 require_once __DIR__ . '/../includes/auth.php';
 
 $uid    = require_login();

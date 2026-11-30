@@ -1,0 +1,272 @@
+.main {
+  overflow-y: auto;
+}
+
+.workout-top,
+.workout-middle {
+  display: grid;
+  grid-template-columns: 632px 452px;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.workout-total,
+.workout-add {
+  height: 218px;
+  padding: 28px;
+  border-radius: 40px;
+}
+
+.workout-total .value {
+  margin: 20px 0 16px 1px;
+}
+
+.goal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.goal-row .sub {
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.goal-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.goal-edit input {
+  width: 80px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--track);
+  border-radius: 12px;
+  font-size: 18px;
+  font-family: inherit;
+}
+
+.goal-edit .btn {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 16px;
+}
+
+.add-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.add-row select,
+.add-row input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--track);
+  border-radius: 99px;
+  font-size: 18px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+}
+
+.add-row .btn {
+  height: 48px;
+  padding: 0 28px;
+  font-size: 18px;
+}
+
+.workout-week,
+.workout-history {
+  height: 260px;
+  padding: 28px;
+  border-radius: 40px;
+}
+
+.workout-history {
+  overflow-y: auto;
+}
+
+.week-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  height: 160px;
+  margin-top: 18px;
+}
+
+.week-col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.week-bar {
+  width: 100%;
+  max-width: 56px;
+  min-height: 6px;
+  border-radius: 12px 12px 6px 6px;
+  background: #ff6b6b;
+  transition: height .6s ease;
+}
+
+.week-bar.empty { background: var(--track); }
+.week-bar.reached { background: #2ec4b6; }
+
+.week-val { font-size: 14px; color: var(--muted); }
+.week-day { font-size: 16px; color: var(--muted); }
+
+#workout-list {
+  list-style: none;
+  margin-top: 14px;
+}
+
+#workout-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--track);
+  font-size: 20px;
+}
+
+#workout-list li:last-child { border-bottom: 0; }
+
+.badge {
+  background: #ffe9e9;
+  color: #c24444;
+  padding: 4px 14px;
+  border-radius: 99px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.w-info { flex: 1; min-width: 0; }
+.w-note {
+  display: block;
+  font-size: 15px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#workout-list .del {
+  background: none;
+  border: 0;
+  color: #e86a6a;
+  font-size: 16px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.empty-msg {
+  color: var(--muted);
+  font-size: 20px;
+  padding-top: 10px;
+}
+
+.workout-videos {
+  padding: 28px;
+  border-radius: 40px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.chip {
+  border: 1px solid var(--track);
+  background: #fff;
+  color: var(--muted);
+  padding: 8px 20px;
+  border-radius: 99px;
+  font-size: 17px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.chip:hover { background: #fff1f1; }
+
+.chip.active {
+  background: #ff6b6b;
+  border-color: #ff6b6b;
+  color: #fff;
+}
+
+.video-area {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.player {
+  width: 480px;
+  height: 270px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1f1b3a;
+}
+
+.player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.video-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.video-item:hover { background: #f7f5ff; }
+.video-item.active { border-color: #ff6b6b; }
+
+.video-item img {
+  width: 160px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.video-item span {
+  font-size: 18px;
+  color: var(--text);
+}
+
+.log-this {
+  margin-top: 4px;
+  align-self: flex-start;
+}
