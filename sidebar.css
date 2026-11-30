@@ -1,0 +1,79 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+.lg-sidebar {
+  width: 280px;
+  flex: none;
+  box-sizing: border-box;
+  background: #fff;
+  border-right: 1px solid #E9E6F7;
+  padding: 28px 20px;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.lg-sidebar *,
+.lg-sidebar *::before,
+.lg-sidebar *::after {
+  box-sizing: border-box;
+}
+
+.lg-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px 28px;
+  color: #6C5CE7;
+  font-size: 1.5rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.lg-brand .lg-ic {
+  width: 26px;
+  height: 26px;
+}
+
+.lg-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lg-nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  color: #6B6785;
+  text-decoration: none;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  transition: background .15s, color .15s;
+}
+
+.lg-nav a:hover {
+  background: #F2EFFE;
+  color: #1E1B3A;
+}
+
+.lg-nav a.lg-active {
+  background: #6C5CE7;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(108, 92, 231, .28);
+}
+
+.lg-ic {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lg-sidebar a:focus-visible {
+  outline: 3px solid rgba(108, 92, 231, .45);
+  outline-offset: 2px;
+}

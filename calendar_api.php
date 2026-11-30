@@ -69,7 +69,7 @@ function upcoming_events(PDO $pdo, int $uid, string $from): array
 }
 
 try {
-    $pdo = db('calendar');
+        $pdo = db();
 
     switch ($action) {
 

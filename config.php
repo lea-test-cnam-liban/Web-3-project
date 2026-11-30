@@ -59,10 +59,6 @@ function require_csrf(): void
     }
 }
 
-/**
- * Replace this with your real login check.
- * It should return the id of the signed-in user, or stop the request.
- */
 function current_user_id(): int
 {
     return (int) ($_SESSION['user_id'] ?? 1); // demo user from the SQL seed

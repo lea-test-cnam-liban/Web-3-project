@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const API = 'php/calendar_api.php';
+  const API = 'calendar_api.php';
   const WEEK_START = 1;   // 0 = Sunday, 1 = Monday
   const MAX_PILLS = 2;    // events shown inside a day cell before "+N more"
   const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

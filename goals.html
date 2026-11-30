@@ -4,55 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LifeGlow – Goals</title>
-  <link rel="stylesheet" href="csstasks.css">
-  <link rel="stylesheet" href="cssgoals.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="goals.css">
 </head>
 <body>
-<div class="shell">
-  <nav class="side">
-    <div class="logo">LifeGlow</div>
-    <a href="index.html">Dashboard</a>
-    <a href="tasks.html">Tasks</a>
-    <a href="calendar.html">Calendar</a>
-    <a href="mood.html">Mood</a>
-    <a href="food.html">Food</a>
-    <a href="hydration.html">Water</a>
-    <a href="workout.html">Workout</a>
-    <a class="on" href="goals.html">Goals</a>
-    <button class="logout" id="logout">↩ Log out</button>
-  </nav>
+  <div class="stage" id="stage">
+    <div class="app" id="app">
 
-  <main>
-    <h1>Your goals</h1>
-    <p class="sub">Set a target, log your progress today, and keep your streak glowing</p>
+      <aside class="lg-sidebar" id="lg-sidebar"></aside>
 
-    <div class="streakbox">
-      <div>
-        <div class="sl">Current streak</div>
-        <div class="sn"><span id="streakNow">0</span> days</div>
-      </div>
-      <div class="sbest">Longest: <b id="streakBest">0</b> days</div>
+      <main class="main">
+        <header>
+          <h1>Your goals</h1>
+          <p>Set a target, log your progress today, and keep your streak glowing</p>
+        </header>
+
+        <div class="streakbox">
+          <div>
+            <div class="sl">Current streak</div>
+            <div class="sn"><span id="streakNow">0</span> days</div>
+          </div>
+          <div class="sbest">Longest: <b id="streakBest">0</b> days</div>
+        </div>
+
+        <form class="addg" id="goalForm">
+          <input id="gTitle" placeholder="Goal name (e.g. Drink water)" maxlength="150" required>
+          <select id="gType">
+            <option value="hydration">Hydration</option>
+            <option value="calories">Calories</option>
+            <option value="workout">Workout</option>
+            <option value="mood">Mood</option>
+            <option value="task">Tasks</option>
+            <option value="custom" selected>Custom</option>
+          </select>
+          <input id="gTarget" type="number" min="0.01" step="any" placeholder="Target" required>
+          <input id="gUnit" placeholder="Unit" maxlength="30">
+          <button type="submit">Add goal</button>
+        </form>
+        <div class="err" id="err"></div>
+
+        <div id="goals"></div>
+      </main>
     </div>
+  </div>
 
-    <form class="addg" id="goalForm">
-      <input id="gTitle" placeholder="Goal name (e.g. Drink water)" maxlength="150" required>
-      <select id="gType">
-        <option value="hydration">Hydration</option>
-        <option value="calories">Calories</option>
-        <option value="workout">Workout</option>
-        <option value="mood">Mood</option>
-        <option value="task">Tasks</option>
-        <option value="custom" selected>Custom</option>
-      </select>
-      <input id="gTarget" type="number" min="0.01" step="any" placeholder="Target" required>
-      <input id="gUnit" placeholder="Unit" maxlength="30">
-      <button type="submit">Add goal</button>
-    </form>
-    <div class="err" id="err"></div>
-
-    <div id="goals"></div>
-  </main>
-</div>
-<script src="jsgoals.js"></script>
+  <script src="sidebar.js"></script>
+  <script src="jsgoals.js"></script>
 </body>
 </html>

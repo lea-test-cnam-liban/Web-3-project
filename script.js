@@ -45,26 +45,18 @@ function setGreeting() {
   $("greeting").textContent = `Good ${part}, ${user.name}`;
 }
 
+const PAGES = {
+  tasks:   "tasks.html",
+  water:   "water.html",
+  workout: "workout.html",
+  mood:    "mood.html",
+  goals:   "goals.html"
+};
+
 document.querySelectorAll(".stat").forEach((card) => {
   card.addEventListener("click", () => {
-    const key = card.dataset.key;
-      if (key === "water") {
-      window.location.href = "water.html";
-      return;
-    }
-
-if (key === "workout") {
-      window.location.href = "workout.html";
-      return;
-    }
-    
-    if (key === "mood") {
-      moodIndex = (moodIndex + 1) % moods.length;
-    } else {
-      const item = data[key];
-      item.current = Math.min(item.goal, +(item.current + item.step).toFixed(2));
-    }
-    render();
+    const page = PAGES[card.dataset.key];
+    if (page) window.location.href = page;
   });
 });
 

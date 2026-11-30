@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/auth_temp.php';
 date_default_timezone_set('Asia/Beirut');
 
 $uid       = require_login();

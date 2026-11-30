@@ -7,7 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="mood.css">
+    <link rel="stylesheet" href="sidebar.css">
+     <link rel="stylesheet" href="mood.css">
   <link rel="stylesheet" href="calendar.css">
   <link >
 </head>
@@ -32,19 +33,7 @@
 
 <div class="app">
 
-  <aside class="sidebar" aria-label="Main navigation">
-    <a class="brand" href="dashboard.html"><svg class="ic"><use href="#i-spark"/></svg><span>LifeGlow</span></a>
-    <nav class="nav">
-      <a href="dashboard.html"><svg class="ic"><use href="#i-dashboard"/></svg>Dashboard</a>
-      <a href="tasks.html"><svg class="ic"><use href="#i-tasks"/></svg>Tasks</a>
-      <a href="calendar.html" class="active" aria-current="page"><svg class="ic"><use href="#i-calendar"/></svg>Calendar</a>
-      <a href="mood.html"><svg class="ic"><use href="#i-mood"/></svg>Mood</a>
-      <a href="food.html"><svg class="ic"><use href="#i-food"/></svg>Food</a>
-      <a href="water.html"><svg class="ic"><use href="#i-water"/></svg>Water</a>
-      <a href="workout.html"><svg class="ic"><use href="#i-workout"/></svg>Workout</a>
-      <a href="goals.html"><svg class="ic"><use href="#i-goals"/></svg>Goals</a>
-    </nav>
-  </aside>
+  <aside class="lg-sidebar" id="lg-sidebar"></aside>
 
   <main class="main">
 
@@ -156,6 +145,8 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="sidebar.js"></script>
 <script src="calendar.js"></script>
+
 </body>
 </html>
