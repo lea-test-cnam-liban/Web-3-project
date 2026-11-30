@@ -52,6 +52,12 @@ document.querySelectorAll(".stat").forEach((card) => {
       window.location.href = "water.html";
       return;
     }
+
+if (key === "workout") {
+      window.location.href = "workout.html";
+      return;
+    }
+    
     if (key === "mood") {
       moodIndex = (moodIndex + 1) % moods.length;
     } else {
@@ -98,7 +104,20 @@ async function loadWater() {
   }
 }
 
+async function loadWorkout() {
+  try {
+    const res = await fetch("workout_api.php");
+    const d = await res.json();
+    data.workout.current = d.total;
+    data.workout.goal = d.goal;
+    render();
+  } catch (err) {
+    console.log("Could not load workout data");
+  }
+}
+
 setGreeting();
 fit();
 setTimeout(render, 100);
 loadWater();
+loadWorkout();
