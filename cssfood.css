@@ -1,21 +1,26 @@
+/* Food page only. Page layout, cards, bars and colours come from style.css;
+   the sidebar comes from sidebar.css. Everything here uses the "fd-" prefix. */
+.fd-day{display:flex;align-items:center;gap:16px;margin:0 0 18px}
+.fd-day label{font-size:23px;color:var(--muted)}
+.fd-day input{font-family:inherit;font-size:22px;color:var(--text);padding:8px 16px;border:2px solid var(--track);border-radius:16px;background:#fff}
 
-.daybar{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
-.daybar label{color:var(--muted)}
-.daybar input{border:1.5px solid var(--track);border-radius:12px;padding:.55rem .9rem;font:inherit;background:#fff}
-.sumcard{background:#fff;border-radius:var(--r);padding:1.3rem 1.6rem;margin-bottom:1.2rem}
-.sumcard .sl{color:var(--muted)}
-.sumcard .sv{font-size:2rem;font-weight:500;margin:.3rem 0 .8rem}
-.sumcard .sv small{font-size:1rem;color:var(--muted);font-weight:400}
-.sumcard .hint{color:var(--muted);font-size:.85rem;margin-top:.7rem}
-.sumcard .over{color:#d6335a}
-.addf{background:#fff;border-radius:var(--r);padding:1.2rem 1.4rem;display:grid;grid-template-columns:2fr 1.4fr 1fr auto;gap:.7rem;margin-bottom:1.2rem}
-.addf input{border:1.5px solid var(--track);border-radius:12px;padding:.7rem .9rem;font:inherit;background:#fff;min-width:0}
-.addf input:focus{outline:0;border-color:var(--primary)}
-.addf button{background:var(--primary);color:#fff;border-radius:12px;padding:0 1.4rem;font-weight:500}
-.f{display:flex;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--bg)}
-.f:last-child{border:0}
-.f .main{flex:1;min-width:0}
-.f .nm{font-weight:500}
-.f .meta{font-size:.82rem;color:var(--muted)}
-.f .kc{font-weight:500;white-space:nowrap}
-@media(max-width:800px){.addf{grid-template-columns:1fr 1fr}.addf input:first-child{grid-column:1/-1}.addf button{grid-column:1/-1;padding:.7rem}}
+.fd-summary{padding:24px 28px 22px;margin-bottom:20px}
+.fd-hint{font-size:20px;color:var(--muted);margin-top:12px}
+.fd-hint.over{color:#d6335a}
+
+.fd-form{background:#fff;border-radius:28px;padding:18px 20px;display:grid;grid-template-columns:2fr 1.4fr 1fr auto;gap:14px;margin-bottom:10px}
+.fd-form input{font-family:inherit;font-size:22px;color:var(--text);padding:14px 18px;border:2px solid var(--track);border-radius:16px;background:#fff;min-width:0}
+.fd-form input:focus{outline:0;border-color:var(--primary)}
+.fd-form button{font-family:inherit;font-size:22px;font-weight:500;color:#fff;background:var(--primary);border:0;border-radius:16px;padding:0 32px;cursor:pointer}
+.fd-err{font-size:20px;color:#d6335a;min-height:28px;margin-bottom:6px}
+
+.fd-list{padding:8px 28px;max-height:230px;overflow-y:auto}
+.fd-row{display:flex;align-items:center;gap:18px;padding:13px 0;border-bottom:2px solid #f1eff9}
+.fd-row:last-child{border:0}
+.fd-row .main{flex:1;min-width:0}
+.fd-row .nm{font-size:24px;font-weight:500}
+.fd-row .meta{font-size:18px;color:var(--muted)}
+.fd-row .kc{font-size:24px;font-weight:500;white-space:nowrap}
+.fd-row .del{font-family:inherit;font-size:18px;color:var(--muted);background:#f4f2fc;border:0;border-radius:12px;padding:8px 16px;cursor:pointer}
+.fd-row .del:hover{background:#ffe3e3;color:#d6335a}
+.fd-empty{font-size:22px;color:var(--muted);text-align:center;padding:24px 0}

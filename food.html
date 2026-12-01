@@ -1,54 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LifeGlow – Food</title>
-  <link rel="stylesheet" href="csstasks.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sidebar.css">
   <link rel="stylesheet" href="cssfood.css">
 </head>
 <body>
-<div class="shell">
-  <nav class="side">
-    <div class="logo">LifeGlow</div>
-    <a href="index.html">Dashboard</a>
-    <a href="tasks.html">Tasks</a>
-    <a href="calendar.html">Calendar</a>
-    <a href="mood.html">Mood</a>
-    <a class="on" href="food.html">Food</a>
-    <a href="hydration.html">Water</a>
-    <a href="workout.html">Workout</a>
-    <a href="goals.html">Goals</a>
-    <button class="logout" id="logout">↩ Log out</button>
-  </nav>
+  <div class="stage" id="stage">
+    <div class="app" id="app">
 
-  <main>
-    <h1>Food &amp; calories</h1>
-    <p class="sub">Log what you eat and watch your daily total</p>
+      <aside class="lg-sidebar" id="lg-sidebar"></aside>
 
-    <div class="daybar">
-      <label for="day">Day</label>
-      <input type="date" id="day">
+      <main class="main">
+        <header>
+          <h1>Food &amp; calories</h1>
+          <p>Log what you eat and watch your daily total</p>
+        </header>
+
+        <div class="fd-day">
+          <label for="day">Day</label>
+          <input type="date" id="day">
+        </div>
+
+        <div class="card fd-summary">
+          <div class="label"><i class="ico c-orange"></i><span>Calories</span></div>
+          <div class="value" id="total">0 kcal</div>
+          <div class="bar"><div class="fill orange" id="calBar"></div></div>
+          <div class="fd-hint" id="hint"></div>
+        </div>
+
+        <form class="fd-form" id="foodForm">
+          <input id="fName" placeholder="What did you eat?" maxlength="120" required>
+          <input id="fQty" placeholder="Quantity (e.g. 1 bowl)" maxlength="50">
+          <input id="fCal" type="number" min="0" max="20000" step="1" placeholder="Calories" required>
+          <button type="submit">Add food</button>
+        </form>
+        <div class="fd-err" id="err"></div>
+
+        <div class="card fd-list" id="list"></div>
+      </main>
     </div>
+  </div>
 
-    <div class="sumcard">
-      <div class="sl">Calories</div>
-      <div class="sv"><span id="total">0</span><small id="goalText"> kcal</small></div>
-      <div class="bar"><i id="calBar" style="background:#f89b4f;width:0"></i></div>
-      <div class="hint" id="hint"></div>
-    </div>
-
-    <form class="addf" id="foodForm">
-      <input id="fName" placeholder="What did you eat?" maxlength="120" required>
-      <input id="fQty" placeholder="Quantity (e.g. 1 bowl)" maxlength="50">
-      <input id="fCal" type="number" min="0" max="20000" step="1" placeholder="Calories" required>
-      <button type="submit">Add food</button>
-    </form>
-    <div class="err" id="err"></div>
-
-    <div class="list" id="list"></div>
-  </main>
-</div>
-<script src="jsfood.js"></script>
+  <script src="sidebar.js"></script>
+  <script src="jsfood.js"></script>
 </body>
 </html>
