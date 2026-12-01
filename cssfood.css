@@ -1,0 +1,21 @@
+
+.daybar{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.daybar label{color:var(--muted)}
+.daybar input{border:1.5px solid var(--track);border-radius:12px;padding:.55rem .9rem;font:inherit;background:#fff}
+.sumcard{background:#fff;border-radius:var(--r);padding:1.3rem 1.6rem;margin-bottom:1.2rem}
+.sumcard .sl{color:var(--muted)}
+.sumcard .sv{font-size:2rem;font-weight:500;margin:.3rem 0 .8rem}
+.sumcard .sv small{font-size:1rem;color:var(--muted);font-weight:400}
+.sumcard .hint{color:var(--muted);font-size:.85rem;margin-top:.7rem}
+.sumcard .over{color:#d6335a}
+.addf{background:#fff;border-radius:var(--r);padding:1.2rem 1.4rem;display:grid;grid-template-columns:2fr 1.4fr 1fr auto;gap:.7rem;margin-bottom:1.2rem}
+.addf input{border:1.5px solid var(--track);border-radius:12px;padding:.7rem .9rem;font:inherit;background:#fff;min-width:0}
+.addf input:focus{outline:0;border-color:var(--primary)}
+.addf button{background:var(--primary);color:#fff;border-radius:12px;padding:0 1.4rem;font-weight:500}
+.f{display:flex;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--bg)}
+.f:last-child{border:0}
+.f .main{flex:1;min-width:0}
+.f .nm{font-weight:500}
+.f .meta{font-size:.82rem;color:var(--muted)}
+.f .kc{font-weight:500;white-space:nowrap}
+@media(max-width:800px){.addf{grid-template-columns:1fr 1fr}.addf input:first-child{grid-column:1/-1}.addf button{grid-column:1/-1;padding:.7rem}}
