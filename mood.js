@@ -1,7 +1,6 @@
 (() => {
   'use strict';
-
-  const API = 'php/mood_api.php';
+const API = 'mood_api.php';
   const MAX_FEELINGS = 5;
 
   const ENERGY_LABELS = { 1: 'Drained', 2: 'Low', 3: 'Steady', 4: 'Good', 5: 'Energised' };

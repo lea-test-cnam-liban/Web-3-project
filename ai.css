@@ -1,0 +1,82 @@
+.ai-main { display: flex; flex-direction: column; min-height: 0; }
+
+.ai-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 28px;
+  border-radius: 36px;
+}
+
+.ai-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+
+.ai-chip {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--track);
+  background: #fff;
+  color: var(--muted);
+  padding: 8px 20px;
+  border-radius: 99px;
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.ai-chip:hover { border-color: var(--primary); color: var(--primary); background: #f7f5ff; }
+
+.ai-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 4px 8px;
+}
+
+.msg {
+  max-width: 78%;
+  padding: 12px 18px;
+  border-radius: 22px;
+  font-size: 19px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.msg.bot { align-self: flex-start; background: #f4f2ff; color: var(--text); border-bottom-left-radius: 8px; }
+.msg.me  { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 8px; }
+.msg.err { align-self: flex-start; background: #ffe9e9; color: #c24444; border-bottom-left-radius: 8px; }
+.msg.typing { opacity: .6; font-style: italic; }
+
+.ai-form { display: flex; gap: 12px; margin-top: 14px; }
+.ai-form input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 0 22px;
+  border: 1px solid var(--track);
+  border-radius: 99px;
+  font: inherit;
+  font-size: 19px;
+  background: #fff;
+  color: var(--text);
+}
+.ai-form input:focus { outline: 0; border-color: var(--primary); }
+.ai-form button {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 54px;
+  padding: 0 34px;
+  border: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #6c5ce7, #f48fb1);
+  color: #fff;
+  font: inherit;
+  font-size: 19px;
+  cursor: pointer;
+}
+.ai-form button:disabled { opacity: .6; cursor: wait; }
+
+.ai-note { font-size: 15px; color: var(--muted); text-align: center; margin-top: 10px; }

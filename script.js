@@ -65,7 +65,7 @@ $("quote").textContent = quotes[dayOfYear % quotes.length];
 
 
 const modal = $("ai-modal");
-$("ai-btn").addEventListener("click", () => { modal.hidden = false; $("ai-input").focus(); });
+$("ai-btn").addEventListener("click", () => { window.location.href = "ai.html"; });
 $("ai-close").addEventListener("click", () => { modal.hidden = true; });
 modal.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.hidden = true; });

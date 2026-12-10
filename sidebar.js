@@ -50,3 +50,10 @@
   }
 })();
 
+  if (page !== "ai.html" && !document.querySelector(".ask-ai, #ai-btn")) {
+    const a = document.createElement("a");
+    a.className = "lg-ask-ai";
+    a.href = "ai.html";
+    a.innerHTML = svg("spark") + "<span>Ask LifeGlow AI</span>";
+    document.body.appendChild(a);
+  }

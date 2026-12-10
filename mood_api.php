@@ -24,7 +24,7 @@ function compute_streak(array $dates, string $today): int
     $set = array_flip($dates);
     $d = new DateTimeImmutable($today);
     if (!isset($set[$d->format('Y-m-d')])) {
-        $d = $d->modify('-1 day'); // streak is still alive until the day ends
+        $d = $d->modify('-1 day'); 
     }
     $n = 0;
     while (isset($set[$d->format('Y-m-d')])) {
@@ -50,10 +50,12 @@ function journal_entries(PDO $pdo, int $uid): array
 function build_summary(PDO $pdo, int $uid): array
 {
     $today = date('Y-m-d');
-
-    $st = $pdo->prepare('SELECT first_name FROM users WHERE id = ?');
-    $st->execute([$uid]);
-    $name = (string) ($st->fetchColumn() ?: '');
+    $name = '';
+    try {
+        $st = $pdo->prepare('SELECT first_name FROM users WHERE id = ?');
+        $st->execute([$uid]);
+        $name = (string) ($st->fetchColumn() ?: '');
+    } catch (Throwable $e) { /* users table not set up yet */ }
 
     $st = $pdo->prepare(
         'SELECT id, mood_level, energy_level, note FROM mood_checkins
@@ -124,7 +126,7 @@ function build_summary(PDO $pdo, int $uid): array
 }
 
 try {
-    $pdo = db('mood');
+       $pdo = db();
 
     switch ($action) {
 

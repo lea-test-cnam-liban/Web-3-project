@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeGlow – AI Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="ai.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="app" id="app">
+
+      <aside class="lg-sidebar" id="lg-sidebar"></aside>
+
+      <main class="main ai-main">
+        <header>
+          <h1>LifeGlow AI</h1>
+          <p>Your wellness and productivity assistant</p>
+        </header>
+
+        <section class="card ai-card">
+          <div class="ai-chips" id="chips">
+            <button type="button" class="ai-chip" data-q="Help me plan my day.">Plan my day</button>
+            <button type="button" class="ai-chip" data-q="Suggest a simple workout for today.">Simple workout</button>
+            <button type="button" class="ai-chip" data-q="How can I drink more water?">Drink more water</button>
+            <button type="button" class="ai-chip" data-q="How am I doing today?">How am I doing?</button>
+            <button type="button" class="ai-chip" data-q="Give me a short motivation boost.">Motivate me</button>
+          </div>
+
+          <div class="ai-log" id="log" aria-live="polite"></div>
+
+          <form class="ai-form" id="form">
+            <input id="msg" type="text" maxlength="500" placeholder="Ask me anything about your day..." autocomplete="off">
+            <button type="submit" id="send">Send</button>
+          </form>
+          <p class="ai-note">General wellness and productivity tips only. Not medical advice.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="sidebar.js"></script>
+  <script src="jsai.js"></script>
+</body>
+</html>
