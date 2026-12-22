@@ -1,6 +1,6 @@
 
-const API_FOOD   = 'api/food.php';
-const API_LOGOUT = 'api/logout.php';
+const API_FOOD   = 'food.php';
+const API_LOGOUT = 'logout.php';
 const LOGIN_PAGE = 'login.html';
 
 
@@ -15,7 +15,10 @@ async function call(action, data, query = '') {
     body: data ? JSON.stringify({ action, ...data }) : undefined
   });
   if (res.status === 401) { location.href = LOGIN_PAGE; throw new Error('Not logged in'); }
-  const j = await res.json();
+    const text = await res.text();
+  let j;
+  try { j = JSON.parse(text); }
+  catch (e) { throw new Error('Server replied (' + res.status + '): ' + (text.slice(0, 150) || 'nothing')); }
   if (!res.ok) throw new Error(j.error || 'Something went wrong');
   return j;
 }
