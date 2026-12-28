@@ -1,4 +1,4 @@
-const user = { name: "Lea", streak: 12 };
+const user = { name: "", streak: 12 };
 
 const data = {
   tasks:    { current: 5,    goal: 8,    unit: "",      step: 1 },
@@ -9,12 +9,14 @@ const data = {
 };
 
 const moods = [
-  { label: "Sad",   score: 25 },
-  { label: "Okay",  score: 50 },
-  { label: "Good",  score: 70 },
-  { label: "Happy", score: 85 }
+  { label: "Very low", score: 20 },
+  { label: "Low", score: 40 },
+  { label: "Okay", score: 60 },
+  { label: "Good", score: 80 },
+  { label: "Great", score: 100 }
 ];
-let moodIndex = 3;
+
+let moodIndex = null;
 
 const quotes = [
   "Small steps every day lead to big change.",
@@ -34,23 +36,30 @@ function render() {
       : `${fmt(current)} / ${fmt(goal)}${unit}`;
     $(`${key}-bar`).style.width = Math.min(100, (current / goal) * 100) + "%";
   }
+  if (moodIndex !== null) {
   $("mood-value").textContent = moods[moodIndex].label;
   $("mood-bar").style.width = moods[moodIndex].score + "%";
+} else {
+  $("mood-value").textContent = "Not checked in";
+  $("mood-bar").style.width = "0%";
+}
   $("streak").textContent = `${user.streak} days`;
 }
 
-function setGreeting() {
+function setGreeting(name) {
   const h = new Date().getHours();
   const part = h < 12 ? "morning" : h < 18 ? "afternoon" : "evening";
-  $("greeting").textContent = `Good ${part}, ${user.name}`;
+
+  $("greeting").textContent = `Good ${part}, ${name}`;
 }
 
 const PAGES = {
-  tasks:   "tasks.html",
-  water:   "water.html",
+  tasks: "tasks.html",
+  water: "water.html",
+  calories: "food.html",
   workout: "workout.html",
-  mood:    "mood.html",
-  goals:   "goals.html"
+  mood: "mood.html",
+  goals: "goals.html"
 };
 
 document.querySelectorAll(".stat").forEach((card) => {
@@ -64,17 +73,34 @@ const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0,
 $("quote").textContent = quotes[dayOfYear % quotes.length];
 
 
-const modal = $("ai-modal");
-$("ai-btn").addEventListener("click", () => { window.location.href = "ai.html"; });
-$("ai-close").addEventListener("click", () => { modal.hidden = true; });
-modal.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.hidden = true; });
-$("ai-send").addEventListener("click", () => {
-  $("ai-answer").textContent = $("ai-input").value.trim()
-    ? "The AI connection isn't set up yet. Connect this to your backend."
-    : "Type a question first.";
+$("ai-btn").addEventListener("click", () => {
+  window.location.href = "ai.html";
 });
 
+async function loadUser() {
+  try {
+    const res = await fetch("get_user.php");
+    const d = await res.json();
+
+    console.log("User response:", d);
+
+    if (!res.ok || !d.ok) {
+      window.location.href = "login.html";
+      return;
+    }
+
+user.name = d.full_name;
+
+console.log("Name from database:", user.name);
+
+setGreeting(user.name);
+
+console.log("Final greeting:", $("greeting").textContent);
+
+  } catch (error) {
+    console.error("Could not load user:", error);
+  }
+}
 
 function fit() {
   const s = Math.min(1, (window.innerWidth - 32) / 1470);
@@ -108,8 +134,119 @@ async function loadWorkout() {
   }
 }
 
-setGreeting();
+
+async function loadCalories() {
+  try {
+    const res = await fetch("food.php?action=list");
+
+    if (!res.ok) {
+      throw new Error("Could not load food data");
+    }
+
+    const d = await res.json();
+
+    data.calories.current = Number(d.total) || 0;
+
+
+    if (d.goal !== null && Number(d.goal) > 0) {
+      data.calories.goal = Number(d.goal);
+    }
+
+    render();
+
+    console.log("Calories loaded:", data.calories.current);
+
+  } catch (err) {
+    console.error("Could not load calories:", err);
+  }
+}
+
+async function loadMood() {
+  try {
+    const res = await fetch("mood_api.php?action=summary");
+
+    if (!res.ok) {
+      throw new Error("Could not load mood data");
+    }
+
+    const d = await res.json();
+
+    if (d.today) {
+      moodIndex = Number(d.today.mood_level) - 1;
+    } else {
+      moodIndex = null;
+    }
+
+    render();
+
+    console.log("Mood loaded:", d.today);
+
+  } catch (err) {
+    console.error("Could not load mood:", err);
+  }
+}
+
+async function loadTasks() {
+  try {
+    const res = await fetch("phptasks.php?action=list");
+    const d = await res.json();
+
+    if (!res.ok || !d.tasks) {
+      throw new Error("Could not load tasks");
+    }
+
+    const tasks = d.tasks;
+
+    data.tasks.current = tasks.filter(
+      t => t.status === "completed"
+    ).length;
+
+    data.tasks.goal = tasks.length;
+
+    render();
+
+  } catch (err) {
+    console.error("Could not load tasks:", err);
+  }
+}
+
+async function loadGoals() {
+  try {
+    const res = await fetch("goals.php?action=list");
+
+    if (!res.ok) {
+      throw new Error("Could not load goals");
+    }
+
+    const d = await res.json();
+
+   
+    const activeGoals = d.goals.filter(g => Number(g.is_active) === 1);
+
+    // Count completed goals
+    data.goals.current = activeGoals.filter(
+      g => Number(g.today_done) === 1
+    ).length;
+
+   
+    data.goals.goal = activeGoals.length;
+
+    render();
+
+    console.log("Goals loaded:", data.goals);
+
+  } catch (err) {
+    console.error("Could not load goals:", err);
+  }
+}
+
+loadUser();
 fit();
 setTimeout(render, 100);
+
 loadWater();
 loadWorkout();
+loadTasks();
+loadCalories();
+loadMood();
+loadGoals();

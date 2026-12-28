@@ -61,9 +61,20 @@ const API_TASKS  = 'phptasks.php';
   }
 
   async function load() {
-    try { tasks = (await call('list')).tasks; render(); }
-    catch (e) { $('#err').textContent = e.message; }
+  try {
+    const result = await call('list');
+
+    tasks = result.tasks || [];
+
+    console.log("Tasks loaded:", tasks);
+
+    render();
+
+  } catch (e) {
+    $('#err').textContent = e.message;
+    console.error("Task loading error:", e);
   }
+}
   async function update(id, fields) {
     try { await call('update', { task_id: id, ...fields }); await load(); }
     catch (e) { $('#err').textContent = e.message; }
@@ -83,4 +94,6 @@ const API_TASKS  = 'phptasks.php';
       await load();
     } catch (err) { $('#err').textContent = err.message; }
   };
-  if ($('#logout')) $('#logout').onclick = () => fetch(API_LOGOUT).finally(() => location.href = LOGIN_PAGE);
+
+
+  load();
