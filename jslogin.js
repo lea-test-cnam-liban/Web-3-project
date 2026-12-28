@@ -27,8 +27,9 @@ $('#authForm').onsubmit = async e => {
   const d = { email: $('#email').value, password: $('#password').value };
   if (mode === 'register') d.full_name = $('#full_name').value;
   try {
-    const r = await post(`../api/${mode}.php`, d);
-    if (r.ok) location.href = 'dashboard.html';
+    //const r = await post(`../api/${mode}.php`, d);
+    const r = await post(`${mode}.php`, d);
+    if (r.ok) location.href = 'index.html';
     else $('#msg').textContent = r.error || 'Something went wrong.';
   } catch {
     $('#msg').textContent = 'Cannot reach the server. Is Apache/MySQL running?';

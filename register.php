@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/../includes/auth.php';
+//require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/auth_temp.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'POST only'], 405);
 
